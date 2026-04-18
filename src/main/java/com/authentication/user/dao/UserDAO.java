@@ -40,4 +40,34 @@ public class UserDAO {
             return false;
         }
     }
+    public UserModel getUserDetail(String email){
+        String sql="SELECT * FROM user WHERE email=?";
+        try(Connection con=DbConnection.getConnection();
+            PreparedStatement ps=con.prepareStatement(sql)
+        ){
+
+            ps.setString(1,email);
+            ResultSet rs=ps.executeQuery();
+            if(rs.next()){
+               // int id=rs.getString("id");
+              //  String name=rs.getString("name");
+               // String userEmail=rs.getString("userEmail");
+               // String password=rs.getString("password");
+                UserModel user=new UserModel();
+                user.setId(rs.getInt("id"));
+                user.setName(rs.getString("name"));
+                user.setEmail(rs.getString("Email"));
+                user.setPassword(rs.getString("password"));
+
+
+
+            }
+            return null;
+        }
+
+        catch (Exception e){
+        System.out.println("Error while searching User");
+        return null;
+         }
+    }
 }

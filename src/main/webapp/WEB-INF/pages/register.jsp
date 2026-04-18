@@ -19,6 +19,7 @@
     <input name = "email"/>
     <label>Password</label>
     <input name = "password"/>
+
     <button type="submit">Register </button>
     <label>
         <%=errormsq%>

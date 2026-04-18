@@ -11,7 +11,7 @@
     <title>Title</title>
 </head>
 <body>
-<form method="post" action="Login">
+<form method="post" action="login">
 
     <label>Email</label>
     <input name="email"/>
